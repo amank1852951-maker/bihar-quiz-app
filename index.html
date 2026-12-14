@@ -1,0 +1,1772 @@
+```html
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#140d36" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Premium Quiz" />
+  <title>Premium Quiz · बिहार बोर्ड कक्षा 10 और 12</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* कॉस्मिक डार्क थीम व रिस्पॉन्सिव लेआउट */
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at 50% 0%, #241554 0%, #0d0924 45%, #070514 100%);
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      width: 100%;
+      max-width: 520px;
+      margin: 0 auto;
+      min-height: 100vh;
+      padding: 12px 14px 40px;
+    }
+
+    .top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 10px 12px;
+      border-radius: 16px;
+      background: rgba(18, 13, 46, 0.88);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(10px);
+      margin-bottom: 14px;
+    }
+
+    .vip-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.14);
+      border: 1px solid rgba(52, 211, 153, 0.35);
+      color: #6ee7b7;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .vip-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #22c55e;
+      box-shadow: 0 0 8px #22c55e;
+    }
+
+    .avatar-ring-wrap {
+      position: relative;
+      width: 126px;
+      height: 126px;
+      margin: 8px auto 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-ring {
+      position: absolute;
+      inset: 0;
+      border-radius: 999px;
+      border: 2px solid rgba(168, 85, 247, 0.45);
+      animation: pulseRing 3s ease-in-out infinite;
+    }
+
+    .avatar-ring-outer {
+      position: absolute;
+      inset: -9px;
+      border-radius: 999px;
+      border: 1.5px solid rgba(56, 189, 248, 0.3);
+      animation: pulseRing 3s ease-in-out infinite 0.7s;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% {
+        transform: scale(0.97);
+        opacity: 0.65;
+      }
+      50% {
+        transform: scale(1.04);
+        opacity: 1;
+      }
+    }
+
+    .avatar-img {
+      width: 108px;
+      height: 108px;
+      border-radius: 999px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 215, 94, 0.75);
+      box-shadow: 0 0 28px rgba(99, 102, 241, 0.55);
+      z-index: 2;
+      background: #1e1b4b;
+    }
+
+    .ultra-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #facc15 0%, #38bdf8 55%, #22d3ee 100%);
+      color: #090d16;
+      font-weight: 800;
+      font-size: 0.85rem;
+      letter-spacing: 0.03em;
+      box-shadow: 0 8px 24px rgba(56, 189, 248, 0.28);
+      margin-bottom: 12px;
+    }
+
+    .feature-chips {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .feature-chips > span {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 8px 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: #f1f5f9;
+    }
+
+    .card {
+      background: rgba(25, 18, 62, 0.86);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 18px;
+      padding: 14px;
+      margin-bottom: 12px;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+      backdrop-filter: blur(8px);
+    }
+
+    .action-btn {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 16px;
+      font-weight: 800;
+      font-size: 0.94rem;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: transform 0.14s ease, box-shadow 0.2s ease;
+      margin-bottom: 10px;
+      background: rgba(255, 255, 255, 0.09);
+      color: #ffffff;
+    }
+
+    .action-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .action-btn:active {
+      transform: scale(0.985);
+    }
+
+    .btn-install {
+      background: linear-gradient(90deg, #10b981 0%, #06b6d4 100%);
+      color: #04131a;
+      box-shadow: 0 8px 22px rgba(16, 185, 129, 0.34);
+    }
+
+    .btn-live {
+      background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+      color: #111827;
+      box-shadow: 0 8px 22px rgba(245, 158, 11, 0.32);
+    }
+
+    .btn-insta {
+      background: linear-gradient(90deg, #ec4899 0%, #a855f7 55%, #6366f1 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 22px rgba(168, 85, 247, 0.3);
+    }
+
+    .btn-whatsapp {
+      background: linear-gradient(90deg, #16a34a 0%, #22c55e 100%);
+      color: #06210f;
+      box-shadow: 0 8px 20px rgba(34, 197, 94, 0.28);
+    }
+
+    .btn-class10 {
+      background: linear-gradient(90deg, #0284c7 0%, #06b6d4 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(6, 182, 212, 0.28);
+    }
+
+    .btn-class12 {
+      background: linear-gradient(90deg, #ea580c 0%, #f97316 100%);
+      color: #ffffff;
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.28);
+    }
+
+    .btn-cyan {
+      background: linear-gradient(90deg, #06b6d4 0%, #3b82f6 100%);
+      color: #ffffff;
+    }
+
+    .mu {
+      color: #cbd5e1;
+    }
+
+    .option-btn {
+      width: 100%;
+      text-align: left;
+      padding: 12px 14px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: #f8fafc;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .option-btn:hover:not(:disabled) {
+      background: rgba(56, 189, 248, 0.18);
+      border-color: rgba(56, 189, 248, 0.6);
+    }
+
+    .option-correct {
+      background: rgba(16, 185, 129, 0.25) !important;
+      border-color: #34d399 !important;
+      color: #ecfdf5 !important;
+    }
+
+    .option-wrong {
+      background: rgba(239, 68, 68, 0.25) !important;
+      border-color: #f87171 !important;
+      color: #fef2f2 !important;
+    }
+
+    .toast-box {
+      position: fixed;
+      left: 50%;
+      bottom: 18px;
+      transform: translateX(-50%);
+      z-index: 9999;
+      max-width: 92vw;
+      padding: 10px 16px;
+      border-radius: 14px;
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(255, 215, 94, 0.55);
+      color: #ffd75e;
+      font-size: 0.84rem;
+      font-weight: 700;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <!-- मुख्य ऐप कंटेनर -->
+  <div id="app" class="app-shell"></div>
+
+  <!-- सूचना / टोस्ट संदेश बॉक्स -->
+  <div id="toast" class="toast-box hidden" role="status" aria-live="polite"></div>
+
+  <script>
+    // PWA इंस्टॉल प्रॉम्प्ट व डायनामिक मेनिफेस्ट सेटअप
+    let deferredInstallPrompt = null;
+
+    function setupPwaInstallSupport() {
+      try {
+        const iconSvg = encodeURIComponent(
+          `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+            <defs>
+              <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#241554"/>
+                <stop offset="100%" stop-color="#0d0924"/>
+              </linearGradient>
+            </defs>
+            <rect width="512" height="512" rx="110" fill="url(#g)"/>
+            <circle cx="256" cy="256" r="185" fill="none" stroke="#ffd75e" stroke-width="18"/>
+            <text x="256" y="245" text-anchor="middle" fill="#ffd75e" font-family="sans-serif" font-size="88" font-weight="900">VIP</text>
+            <text x="256" y="325" text-anchor="middle" fill="#38bdf8" font-family="sans-serif" font-size="56" font-weight="800">10 &amp; 12</text>
+          </svg>`
+        );
+        const iconUrl = `data:image/svg+xml;charset=utf-8,${iconSvg}`;
+        const manifestObj = {
+          name: "Premium Quiz · बिहार बोर्ड 10 और 12",
+          short_name: "Premium Quiz",
+          start_url: window.location.href,
+          scope: "./",
+          display: "standalone",
+          background_color: "#0d0924",
+          theme_color: "#140d36",
+          icons: [
+            { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+            { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+          ]
+        };
+        const manifestBlob = new Blob([JSON.stringify(manifestObj)], { type: "application/manifest+json" });
+        const manifestUrl = URL.createObjectURL(manifestBlob);
+        const linkEl = document.createElement("link");
+        linkEl.rel = "manifest";
+        linkEl.href = manifestUrl;
+        document.head.appendChild(linkEl);
+      } catch (e) {
+        // सैंडबॉक्स में अनदेखा करें
+      }
+
+      window.addEventListener("beforeinstallprompt", (e) => {
+        e.preventDefault();
+        deferredInstallPrompt = e;
+        if (state.screen === "home") renderHome();
+      });
+
+      window.addEventListener("appinstalled", () => {
+        deferredInstallPrompt = null;
+        showToast("🎉 ऐप आपके मोबाइल में इंस्टॉल हो गया है!");
+      });
+    }
+
+    async function triggerAppInstall() {
+      if (deferredInstallPrompt) {
+        try {
+          deferredInstallPrompt.prompt();
+          const choice = await deferredInstallPrompt.userChoice;
+          if (choice && choice.outcome === "accepted") {
+            showToast("✅ ऐप इंस्टॉल शुरू हो गया है!");
+          }
+          deferredInstallPrompt = null;
+          return;
+        } catch (err) {
+          // नीचे वाला गाइड दिखाएँ
+        }
+      }
+      const guideBox = document.getElementById("installGuideBox");
+      if (guideBox) {
+        guideBox.classList.toggle("hidden");
+      }
+      showToast("📲 ऊपर दाईं ओर तीन बिंदु (⋮) दबाकर 'Add to Home screen' चुनें");
+    }
+
+    // ऐप का मुख्य स्टेट (नेविगेशन, स्लॉट, स्कोर, टाइमर, फ़ीडबैक, पेमेंट व सिंक)
+    const state = {
+      screen: "home",
+      selectedClass: "10",
+      selectedSubject: "",
+      selectedSlotIndex: 0,
+      timeAttack: false,
+      questionCount: 10,
+      questions: [],
+      currentIndex: 0,
+      score: 0,
+      wrongCount: 0,
+      answered: false,
+      selectedOption: null,
+      secondsLeft: 150,
+      timerId: null,
+      bestScores: {},
+      paidSlots: {},
+      sharedApprovedSlots: {},
+      pendingPayRef: {},
+      feedbackHistory: []
+    };
+
+    // सुरक्षित स्टोरेज हेल्पर
+    function safeGetJson(key, fallback) {
+      try {
+        const raw = window.localStorage ? window.localStorage.getItem(key) : null;
+        return raw ? JSON.parse(raw) : fallback;
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    function safeSetJson(key, value) {
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(key, JSON.stringify(value));
+        }
+      } catch (e) {
+        // इन-मेमोरी स्टेट चलता रहेगा
+      }
+    }
+
+    state.bestScores = safeGetJson("bseb_best_scores_v1", {});
+    state.feedbackHistory = safeGetJson("bseb_feedback_v1", []);
+
+    const appEl = document.getElementById("app");
+    const toastEl = document.getElementById("toast");
+    let toastTimer = null;
+
+    // ब्राउज़र टैब/विंडो के बीच लाइव अप्रूवल सिंक चैनल
+    const liveSyncChannel =
+      typeof BroadcastChannel !== "undefined"
+        ? new BroadcastChannel("bseb_live_slot_sync_v1")
+        : null;
+
+    if (liveSyncChannel) {
+      liveSyncChannel.onmessage = (event) => {
+        const data = event?.data || {};
+        if (data.type === "SLOT_APPROVED" && data.code) {
+          state.sharedApprovedSlots[data.code] = {
+            approved: true,
+            utr: data.utr || "OWNER_APPROVED",
+            updatedAt: Date.now()
+          };
+          if (state.screen === "live") renderLiveJoin();
+        } else if (data.type === "SLOT_RESET" && data.code) {
+          delete state.sharedApprovedSlots[data.code];
+          delete state.paidSlots[data.code];
+          if (state.screen === "live") renderLiveJoin();
+        }
+      };
+    }
+
+    // URL हैश (#live-code=5501) से शेयर किया गया अप्रूवल पढ़ना
+    function syncApprovalFromUrlHash() {
+      try {
+        const hash = window.location.hash || "";
+        const match = hash.match(/live-code=(\d{4})/);
+        if (match && match[1]) {
+          state.sharedApprovedSlots[match[1]] = {
+            approved: true,
+            utr: "OWNER_APPROVED",
+            updatedAt: Date.now()
+          };
+        }
+      } catch (err) {
+        // अनदेखा करें
+      }
+    }
+
+    // स्लॉट के अनुसार 1st, 2nd, 3rd के इनाम (प्रत्येक स्लॉट में ₹5 की बढ़ोतरी व 2 घंटा 50 मिनट समय)
+    const LIVE_SLOTS = [
+      {
+        code: "5501",
+        fee: 5,
+        label: "सुबह 8:00 बजे · ₹5 एंट्री",
+        schedule: "रविवार और बुधवार · 2 घंटा 50 मिनट",
+        liveQuestions: 250,
+        perQuestionSec: 150,
+        firstPrize: 50,
+        secondPrize: 35,
+        thirdPrize: 20
+      },
+      {
+        code: "1002",
+        fee: 10,
+        label: "दोपहर 12:00 बजे · ₹10 एंट्री",
+        schedule: "रविवार और बुधवार · 2 घंटा 50 मिनट",
+        liveQuestions: 250,
+        perQuestionSec: 150,
+        firstPrize: 55,
+        secondPrize: 40,
+        thirdPrize: 25
+      },
+      {
+        code: "1503",
+        fee: 15,
+        label: "शाम 6:00 बजे · ₹15 एंट्री",
+        schedule: "रविवार और बुधवार · 2 घंटा 50 मिनट",
+        liveQuestions: 250,
+        perQuestionSec: 150,
+        firstPrize: 60,
+        secondPrize: 45,
+        thirdPrize: 30
+      },
+      {
+        code: "2004",
+        fee: 20,
+        label: "रात 9:00 बजे · ₹20 एंट्री",
+        schedule: "रविवार और बुधवार · 2 घंटा 50 मिनट",
+        liveQuestions: 250,
+        perQuestionSec: 150,
+        firstPrize: 65,
+        secondPrize: 50,
+        thirdPrize: 35
+      }
+    ];
+
+    // कक्षा 10 और कक्षा 12 के विषय व प्रश्न बैंक
+    const QUESTION_BANK = {
+      "10": {
+        "विज्ञान (Science)": [
+          {
+            q: "प्रकाश के परावर्तन के कितने नियम हैं?",
+            opts: ["1", "2", "3", "4"],
+            ans: 1,
+            exp: "प्रकाश के परावर्तन के मुख्यतः 2 नियम होते हैं।"
+          },
+          {
+            q: "उत्तल लेंस की क्षमता (Power) कैसी होती है?",
+            opts: ["धनात्मक (+)", "ऋणात्मक (-)", "शून्य", "इनमें से कोई नहीं"],
+            ans: 0,
+            exp: "उत्तल लेंस की फोकस दूरी धनात्मक होती है, इसलिए उसकी क्षमता भी धनात्मक होती है।"
+          },
+          {
+            q: "विद्युत धारा का SI मात्रक क्या है?",
+            opts: ["वोल्ट", "ओम", "एम्पियर", "वाट"],
+            ans: 2,
+            exp: "विद्युत धारा का SI मात्रक एम्पियर (A) है।"
+          },
+          {
+            q: "समीकरण 2H₂ + O₂ → 2H₂O किस प्रकार की अभिक्रिया है?",
+            opts: ["संयोजन अभिक्रिया", "वियोजन अभिक्रिया", "विस्थापन अभिक्रिया", "द्विविस्थापन अभिक्रिया"],
+            ans: 0,
+            exp: "दो अभिकारक मिलकर एक उत्पाद बना रहे हैं, यह संयोजन अभिक्रिया है।"
+          },
+          {
+            q: "शुद्ध जल का pH मान कितना होता है?",
+            opts: ["5", "7", "9", "14"],
+            ans: 1,
+            exp: "शुद्ध जल उदासीन होता है और इसका pH मान 7 होता है।"
+          },
+          {
+            q: "मानव नेत्र में किस प्रकार का लेंस पाया जाता है?",
+            opts: ["अवतल लेंस", "उत्तल लेंस", "द्विफोकसी लेंस", "बेलनाकार लेंस"],
+            ans: 1,
+            exp: "मानव नेत्र में प्रोटीन से बना उत्तल लेंस होता है।"
+          }
+        ],
+        "गणित (Mathematics)": [
+          {
+            q: "द्विघात समीकरण ax² + bx + c = 0 (a ≠ 0) के मूलों की अधिकतम संख्या कितनी होती है?",
+            opts: ["1", "2", "3", "4"],
+            ans: 1,
+            exp: "द्विघात समीकरण के अधिकतम 2 वास्तविक या काल्पनिक मूल हो सकते हैं।"
+          },
+          {
+            q: "sin(90° - θ) किसके बराबर होता है?",
+            opts: ["cos θ", "tan θ", "cot θ", "sec θ"],
+            ans: 0,
+            exp: "पूरक कोण के सूत्र के अनुसार sin(90° - θ) = cos θ होता है।"
+          },
+          {
+            q: "प्रथम 5 प्राकृत संख्याओं (1, 2, 3, 4, 5) का माध्य क्या है?",
+            opts: ["2", "3", "3.5", "4"],
+            ans: 1,
+            exp: "(1 + 2 + 3 + 4 + 5) / 5 = 15 / 5 = 3।"
+          },
+          {
+            q: "वृत्त के किसी बिंदु पर खींची गई स्पर्श रेखा त्रिज्या के साथ कितना कोण बनाती है?",
+            opts: ["45°", "60°", "90°", "180°"],
+            ans: 2,
+            exp: "स्पर्श बिंदु पर त्रिज्या स्पर्श रेखा पर लंब (90°) होती है।"
+          },
+          {
+            q: "यदि ΔABC में DE || BC हो, तो थेल्स प्रमेय से कौन-सा अनुपात सही है?",
+            opts: ["AD/DB = AE/EC", "AD/AB = EC/AE", "AB/AD = EC/AE", "कोई नहीं"],
+            ans: 0,
+            exp: "थेल्स प्रमेय के अनुसार AD/DB = AE/EC होता है।"
+          }
+        ],
+        "सामाजिक विज्ञान (Social Science)": [
+          {
+            q: "यंग यूरोप की स्थापना किसने की थी?",
+            opts: ["गैरीबाल्डी", "मेजिनी", "काउन्ट काबूर", "बिस्मार्क"],
+            ans: 1,
+            exp: "यंग इटली और यंग यूरोप की स्थापना ज्युसेपे मेजिनी ने की थी।"
+          },
+          {
+            q: "भारत में 'असहयोग आंदोलन' कब शुरू हुआ था?",
+            opts: ["1919", "1920", "1922", "1930"],
+            ans: 1,
+            exp: "गांधीजी के नेतृत्व में असहयोग आंदोलन 1920 में शुरू हुआ था।"
+          },
+          {
+            q: "बिहार में कुल कितने प्रमंडल (Divisions) हैं?",
+            opts: ["7", "8", "9", "10"],
+            ans: 2,
+            exp: "बिहार राज्य में कुल 9 प्रमंडल हैं।"
+          },
+          {
+            q: "भारतीय संविधान में मौलिक अधिकार किस भाग में दिए गए हैं?",
+            opts: ["भाग II", "भाग III", "भाग IV", "भाग V"],
+            ans: 1,
+            exp: "संविधान के भाग III (अनुच्छेद 12–35) में मौलिक अधिकारों का वर्णन है।"
+          }
+        ]
+      },
+      "12": {
+        "भौतिकी (Physics)": [
+          {
+            q: "विद्युत फ्लक्स का SI मात्रक क्या है?",
+            opts: ["N·m²/C", "V/m", "C/N", "J·s"],
+            ans: 0,
+            exp: "विद्युत फ्लक्स का SI मात्रक N·m²/C या V·m होता है।"
+          },
+          {
+            q: "एक फैराडे (1 F) कितने कूलॉम के बराबर होता है?",
+            opts: ["96500 C", "1.6 × 10⁻¹⁹ C", "3 × 10⁸ C", "6.626 × 10⁻³⁴ C"],
+            ans: 0,
+            exp: "1 फैराडे लगभग 96500 कूलॉम (C) के बराबर होता है।"
+          },
+          {
+            q: "प्रकाश के व्यतिकरण में ऊर्जा का क्या होता है?",
+            opts: ["विनाश होता है", "उत्पन्न होती है", "पुनर्वितरण होता है", "शून्य हो जाती है"],
+            ans: 2,
+            exp: "व्यतिकरण में ऊर्जा नष्ट नहीं होती बल्कि उसका पुनर्वितरण होता है।"
+          },
+          {
+            q: "हाइड्रोजन परमाणु की निम्नतम अवस्था में इलेक्ट्रॉन की ऊर्जा कितनी होती है?",
+            opts: ["-13.6 eV", "+13.6 eV", "-3.4 eV", "-1.51 eV"],
+            ans: 0,
+            exp: "हाइड्रोजन परमाणु की मूल अवस्था (n = 1) में ऊर्जा -13.6 eV होती है।"
+          }
+        ],
+        "रसायन विज्ञान (Chemistry)": [
+          {
+            q: "BCC (अंतः केंद्रित घनीय) इकाई सेल में परमाणुओं की प्रभावी संख्या कितनी होती है?",
+            opts: ["1", "2", "4", "6"],
+            ans: 1,
+            exp: "BCC में कोनों से 1 और केंद्र से 1 मिलाकर कुल 2 परमाणु होते हैं।"
+          },
+          {
+            q: "निम्न में से कौन-सा अणुसंख्य गुणधर्म (Colligative Property) है?",
+            opts: ["श्यानता", "पृष्ठ तनाव", "परासरण दाब", "अपवर्तनांक"],
+            ans: 2,
+            exp: "परासरण दाब विलेय कणों की संख्या पर निर्भर करता है, इसलिए यह अणुसंख्य गुणधर्म है।"
+          },
+          {
+            q: "फैराडे के विद्युत-अपघटन का प्रथम नियम किससे संबंधित है?",
+            opts: ["मुक्त पदार्थ की मात्रा", "तापमान वृद्धि", "दाब परिवर्तन", "उत्प्रेरक"],
+            ans: 0,
+            exp: "मुक्त पदार्थ का द्रव्यमान m = Z·I·t प्रवाहित आवेश के समानुपाती होता है।"
+          },
+          {
+            q: "एथिल अल्कोहल (C₂H₅OH) का IUPAC नाम क्या है?",
+            opts: ["मेथेनॉल", "एथेनॉल", "प्रोपेनॉल", "ब्यूटेनॉल"],
+            ans: 1,
+            exp: "दो कार्बन वाले अल्कोहल का IUPAC नाम एथेनॉल है।"
+          }
+        ],
+        "जीव विज्ञान (Biology)": [
+          {
+            q: "DNA की द्विकुंडली (Double Helix) संरचना किसने दी थी?",
+            opts: ["मेंडल", "वाटसन और क्रिक", "डार्विन", "मॉर्गन"],
+            ans: 1,
+            exp: "वाटसन और क्रिक ने DNA की द्विकुंडली मॉडल प्रस्तुत किया था।"
+          },
+          {
+            q: "पुष्प के नर जनन अंग को क्या कहते हैं?",
+            opts: ["जायांग", "पुमंग", "बाह्यदल", "दलपुंज"],
+            ans: 1,
+            exp: "पुष्प का नर जनन अंग पुमंग (Androecium) और इसकी इकाई पुंकेसर है।"
+          },
+          {
+            q: "मानव में भ्रूण का विकास कहाँ होता है?",
+            opts: ["अंडाशय", "गर्भाशय", "फैलोपियन नलिका", "योनि"],
+            ans: 1,
+            exp: "गर्भाशय में भ्रूण का रोपण और विकास होता है।"
+          }
+        ]
+      }
+    };
+
+    function showToast(message) {
+      if (!toastEl) return;
+      toastEl.textContent = message;
+      toastEl.classList.remove("hidden");
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastEl.classList.add("hidden");
+      }, 3200);
+    }
+
+    function speakHindiVoice(text, statusLabel = "🔊 AI बोल रहा है...") {
+      try {
+        if (!("speechSynthesis" in window)) {
+          showToast("इस ब्राउज़र में AI वॉइस सपोर्ट उपलब्ध नहीं है");
+          return false;
+        }
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = "hi-IN";
+        utterance.rate = 0.96;
+        utterance.pitch = 1.04;
+        const voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+        const hindiVoice = voices.find((v) => /hi/i.test(v.lang));
+        if (hindiVoice) utterance.voice = hindiVoice;
+        window.speechSynthesis.speak(utterance);
+        showToast(statusLabel);
+        return true;
+      } catch (err) {
+        showToast("AI वॉइस चलाने में समस्या आई");
+        return false;
+      }
+    }
+
+    function stopHindiVoice() {
+      try {
+        if ("speechSynthesis" in window) {
+          window.speechSynthesis.cancel();
+          showToast("⏹ AI बोलना बंद कर दिया गया");
+        }
+      } catch (err) {
+        // अनदेखा करें
+      }
+    }
+
+    function clearQuizTimer() {
+      if (state.timerId) {
+        clearInterval(state.timerId);
+        state.timerId = null;
+      }
+    }
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function buildQuestionSet(cls, subject, count) {
+      if (cls === "live") {
+        const allItems = [];
+        Object.keys(QUESTION_BANK).forEach((k) => {
+          Object.keys(QUESTION_BANK[k]).forEach((sub) => {
+            QUESTION_BANK[k][sub].forEach((item) => {
+              allItems.push({ ...item, subjectLabel: `कक्षा ${k} · ${sub}` });
+            });
+          });
+        });
+        const pool = shuffleArray(allItems);
+        const result = [];
+        for (let i = 0; i < count; i++) {
+          const base = pool[i % pool.length];
+          result.push({
+            ...base,
+            q: `प्रश्न ${i + 1} (${base.subjectLabel}): ${base.q}`
+          });
+        }
+        return result;
+      }
+
+      const rawList = QUESTION_BANK[cls]?.[subject] || [];
+      const shuffled = shuffleArray(rawList);
+      const result = [];
+      for (let i = 0; i < count; i++) {
+        const item = shuffled[i % shuffled.length];
+        result.push({
+          ...item,
+          q: count > rawList.length ? `प्रश्न ${i + 1}: ${item.q}` : item.q
+        });
+      }
+      return result;
+    }
+
+    function saveBestScore(key, pct) {
+      const prev = Number(state.bestScores[key] || 0);
+      if (pct > prev) {
+        state.bestScores[key] = pct;
+        safeSetJson("bseb_best_scores_v1", state.bestScores);
+      }
+    }
+
+    function formatTime(sec) {
+      const s = Math.max(0, Number(sec) || 0);
+      const mins = Math.floor(s / 60);
+      const rem = s % 60;
+      return `${mins}:${String(rem).padStart(2, "0")}`;
+    }
+
+    function copyToClipboard(text, successMsg = "✅ कॉपी हो गया!") {
+      try {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {
+            fallbackCopy(text, successMsg);
+          });
+        } else {
+          fallbackCopy(text, successMsg);
+        }
+      } catch (e) {
+        fallbackCopy(text, successMsg);
+      }
+    }
+
+    function fallbackCopy(text, successMsg) {
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      try {
+        document.execCommand("copy");
+        showToast(successMsg);
+      } catch (err) {
+        showToast("कॉपी नहीं हो सका, कृपया मैन्युअल कॉपी करें");
+      }
+      document.body.removeChild(ta);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTopBar(rightBadgeText = "Ultra VIP · 24/7") {
+      return `
+        <div class="top-bar">
+          <button type="button" id="brandHomeBtn" class="flex items-center gap-2 text-left cursor-pointer bg-transparent border-0 text-white font-bold text-sm sm:text-base">
+            <span>✦</span>
+            <span>Premium Quiz</span>
+          </button>
+          <div class="flex items-center gap-1.5">
+            <button type="button" id="topInstallBtn" class="px-2.5 py-1 rounded-full bg-emerald-400 text-[#051b14] text-xs font-extrabold cursor-pointer border-0 shadow">
+              📲 Install App
+            </button>
+            <span class="vip-badge">
+              <span class="vip-dot"></span>
+              <span>${rightBadgeText}</span>
+            </span>
+          </div>
+        </div>
+      `;
+    }
+
+    // होम स्क्रीन
+    function renderHome() {
+      clearQuizTimer();
+      state.screen = "home";
+      const fallbackAvatar = "https://placehold.co/220x220/1e1b4b/ffd75e?text=BSEB+VIP";
+
+      appEl.innerHTML = `
+        ${renderTopBar("Ultra VIP")}
+
+        <!-- मोबाइल ऐप इंस्टॉल बैनर व गाइड -->
+        <div class="card border-emerald-400/35">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <div>
+              <div class="font-extrabold text-sm text-emerald-300">📲 मोबाइल में ऐप इंस्टॉल करें</div>
+              <div class="text-[11px] text-[#cbd5e1]">होम स्क्रीन पर आइकन जोड़ें और सीधे ऐप की तरह चलाएँ</div>
+            </div>
+            <button type="button" id="btnCardInstall" class="px-3 py-2 rounded-xl bg-gradient-to-r from-emerald-400 to-cyan-400 text-[#04131a] text-xs font-black cursor-pointer border-0 whitespace-nowrap">
+              ⬇ Install App
+            </button>
+          </div>
+          <div id="installGuideBox" class="hidden rounded-xl bg-black/40 border border-white/15 p-2.5 text-xs text-[#e2e8f0] leading-relaxed space-y-1">
+            <div class="font-bold text-[#ffd75e]">अगर इंस्टॉल पॉप-अप अपने आप न खुले तो ये 3 आसान स्टेप करें:</div>
+            <div>1️⃣ ऊपर दाईं ओर <b>तीन बिंदु (⋮)</b> पर टैप करें।</div>
+            <div>2️⃣ अगर इन-ऐप ब्राउज़र खुला है तो पहले <b>Open in Chrome</b> चुनें।</div>
+            <div>3️⃣ Chrome में <b>⋮ → Add to Home screen / Install app</b> दबाएँ।</div>
+          </div>
+        </div>
+
+        <div class="text-center pt-1 pb-2">
+          <div class="avatar-ring-wrap">
+            <div class="avatar-ring-outer"></div>
+            <div class="avatar-ring"></div>
+            <img
+              src="https://placehold.co/220x220/1e1b4b/ffd75e?text=VIP+10%2612"
+              onerror="this.onerror=null;this.src='${fallbackAvatar}';"
+              alt="Premium Quiz Avatar"
+              class="avatar-img"
+            />
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl font-black tracking-tight text-white">Objective Question Answer</h1>
+          <p class="text-xs sm:text-sm text-[#cbd5e1] mt-1 mb-3">बिहार बोर्ड · कक्षा 10 और 12 · हिंदी माध्यम</p>
+          <p class="text-xs font-semibold text-[#93c5fd] mb-2.5">अपनी कक्षा चुनें</p>
+
+          <div class="ultra-pill">
+            <span>✦</span>
+            <span>PREMIUM ULTRA EDITION</span>
+            <span>✦</span>
+          </div>
+
+          <div class="feature-chips">
+            <span id="chipInstant">⚡ तुरंत रिज़ल्ट</span>
+            <span id="chipBest" class="cursor-pointer">🏆 बेस्ट स्कोर</span>
+            <span id="chipTime" class="cursor-pointer">
+              ${state.timeAttack ? "⏱ 2.5m टाइमर ON" : "⏱ टाइम-अटैक"}
+            </span>
+          </div>
+        </div>
+
+        <!-- AI बोलने का विकल्प -->
+        <div class="card">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="font-bold text-sm sm:text-base text-[#ffd75e]">🤖 AI बोलने का विकल्प (AI वॉइस)</div>
+            <span class="text-[11px] px-2 py-0.5 rounded-full bg-white/10 text-[#cbd5e1]">सुनकर समझें</span>
+          </div>
+          <p class="text-xs text-[#cbd5e1] mb-2.5 leading-relaxed">
+            जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा—प्राइज़ और नियम AI आवाज़ में सुनें।
+          </p>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <button type="button" id="btnHomeAiSpeak" class="action-btn btn-cyan mb-0 text-center py-2.5 text-xs sm:text-sm">
+              🔊 AI बोलकर सुनाए (प्राइज़ व विजेता)
+            </button>
+            <button type="button" id="btnHomeAiStop" class="action-btn mb-0 text-center py-2.5 text-xs sm:text-sm">
+              ⏹ AI बोलना बंद करें
+            </button>
+          </div>
+        </div>
+
+        <!-- प्राइज़ बॉक्स व हेल्प संपर्क -->
+        <div class="card" style="line-height:1.58">
+          <div style="font-weight:700;font-size:1.05rem;margin-bottom:8px">🏆 प्राइज़ बॉक्स · लाइव टेस्ट (रवि-बुध)</div>
+          <div style="font-size:.93rem">
+            🥇 <b>पहला (1st):</b> ₹50 (8 AM) / ₹55 (12 PM) / ₹60 (6 PM) / ₹65 (9 PM) + ऐप का सर्टिफ़िकेट मिल जाएगा<br>
+            🥈 <b>दूसरा (2nd):</b> ₹35 (8 AM) / ₹40 (12 PM) / ₹45 (6 PM) / ₹50 (9 PM) + ऐप का सर्टिफ़िकेट मिल जाएगा<br>
+            🥉 <b>तीसरा (3rd):</b> ₹20 (8 AM) / ₹25 (12 PM) / ₹30 (6 PM) / ₹35 (9 PM) + ऐप का सर्टिफ़िकेट मिल जाएगा
+          </div>
+          <div class="mt-2.5 p-2.5 rounded-xl bg-emerald-500/15 border border-emerald-400/35 text-xs text-[#a7f3d0] font-semibold">
+            💸 जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा।
+          </div>
+          <hr style="border:0;border-top:1px solid rgba(255,255,255,.14);margin:10px 0">
+          <div class="mu" style="font-size:.86rem;line-height:1.55">
+            कोई भी दिक्कत हो तो <b style="color:#ffd75e">9631639997</b> पर कॉल या SMS करें, मदद के लिए Instagram पर <b style="color:#ffd75e">@pritam_here_10</b> और <b>WhatsApp</b> पर मैसेज भेजें।
+          </div>
+        </div>
+
+        <button type="button" id="btnJoinLive" class="action-btn btn-live text-center">
+          🔥 Join Now · लाइव टेस्ट (रवि-बुध · 2 घंटा 50 मिनट)
+        </button>
+
+        <button type="button" id="btnInsta" class="action-btn btn-insta text-center">
+          📷 Instagram · @pritam_here_10
+        </button>
+
+        <button type="button" id="btnWhatsApp" class="action-btn btn-whatsapp text-center">
+          💬 WhatsApp मदद · 9631639997
+        </button>
+
+        <div class="text-center text-xs font-semibold text-[#cbd5e1] mt-2 mb-2">कक्षा चुनें</div>
+
+        <button type="button" id="btnClass10" class="action-btn btn-class10 text-center">
+          कक्षा 10 (मैट्रिक ऑब्जेक्टिव)
+        </button>
+
+        <button type="button" id="btnClass12" class="action-btn btn-class12 text-center">
+          कक्षा 12 (इंटर ऑब्जेक्टिव)
+        </button>
+
+        <!-- फ़ीडबैक व पैसा रिफंड चेक बॉक्स -->
+        <div class="card mt-3">
+          <div class="font-bold text-sm sm:text-base text-[#ffd75e] mb-1">📝 फ़ीडबैक और पैसा रिफंड चेक</div>
+          <p class="text-xs text-[#cbd5e1] mb-3 leading-relaxed">
+            आपको यह ऐप कैसा लगा? अपना फ़ीडबैक दें और बताएं कि आपका पैसा या रिफंड आपको मिला कि नहीं।
+          </p>
+
+          <form id="feedbackForm" class="space-y-2.5">
+            <div>
+              <label class="block text-xs font-semibold text-[#e2e8f0] mb-1">ऐप कैसा लगा? (रेटिंग)</label>
+              <select id="fbRating" class="w-full rounded-xl bg-[#110c2e] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white">
+                <option value="⭐⭐⭐⭐⭐ बहुत शानदार ऐप (5/5)">⭐⭐⭐⭐⭐ बहुत शानदार ऐप (5/5)</option>
+                <option value="⭐⭐⭐⭐ अच्छा है (4/5)">⭐⭐⭐⭐ अच्छा है (4/5)</option>
+                <option value="⭐⭐⭐ ठीक-ठाक (3/5)">⭐⭐⭐ ठीक-ठाक (3/5)</option>
+                <option value="⭐⭐ सुधार की ज़रूरत है (2/5)">⭐⭐ सुधार की ज़रूरत है (2/5)</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#e2e8f0] mb-1">क्या आपको पैसा या रिफंड मिला?</label>
+              <select id="fbRefund" class="w-full rounded-xl bg-[#110c2e] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white">
+                <option value="हाँ, पैसा / रिफंड मिल गया है">हाँ, पैसा / रिफंड मिल गया है</option>
+                <option value="अभी पेंडिंग है / जाँच जारी है">अभी पेंडिंग है / जाँच जारी है</option>
+                <option value="नहीं मिला, सहायता चाहिए">नहीं मिला, सहायता चाहिए</option>
+                <option value="पहली बार टेस्ट/ऐप इस्तेमाल कर रहा हूँ">पहली बार टेस्ट/ऐप इस्तेमाल कर रहा हूँ</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#e2e8f0] mb-1">आपका नाम या समस्या / सुझाव</label>
+              <input
+                type="text"
+                id="fbMessage"
+                placeholder="जैसे: राहुल (9631639997) — टेस्ट और प्रश्न बहुत अच्छे हैं..."
+                class="w-full rounded-xl bg-[#110c2e] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400"
+              />
+            </div>
+
+            <button type="submit" class="action-btn btn-cyan mb-0 text-center py-2.5 text-sm">
+              ✅ फ़ीडबैक व रिफंड स्थिति दर्ज करें
+            </button>
+          </form>
+
+          <div id="feedbackList" class="mt-3 space-y-2">
+            ${renderFeedbackItems()}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("brandHomeBtn")?.addEventListener("click", renderHome);
+      document.getElementById("topInstallBtn")?.addEventListener("click", triggerAppInstall);
+      document.getElementById("btnCardInstall")?.addEventListener("click", triggerAppInstall);
+      document.getElementById("chipInstant")?.addEventListener("click", () => {
+        showToast("⚡ हर प्रश्न का उत्तर चुनते ही तुरंत सही/गलत रिज़ल्ट दिखता है");
+      });
+      document.getElementById("chipBest")?.addEventListener("click", () => {
+        const keys = Object.keys(state.bestScores);
+        if (!keys.length) {
+          showToast("🏆 अभी तक कोई बेस्ट स्कोर दर्ज नहीं है");
+          return;
+        }
+        const summary = keys
+          .map((k) => `${k}: ${state.bestScores[k]}%`)
+          .slice(0, 3)
+          .join(" | ");
+        showToast(`🏆 बेस्ट स्कोर: ${summary}`);
+      });
+      document.getElementById("chipTime")?.addEventListener("click", () => {
+        state.timeAttack = !state.timeAttack;
+        showToast(
+          state.timeAttack
+            ? "⏱ 2.5 मिनट (150 सेकंड) प्रश्न टाइमर ON"
+            : "⏱ प्रश्न टाइमर OFF"
+        );
+        renderHome();
+      });
+
+      document.getElementById("btnHomeAiSpeak")?.addEventListener("click", () => {
+        const speechText =
+          "नमस्ते! जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा। " +
+          "सुबह 8 बजे में पहला इनाम 50 रुपये, दूसरा 35 रुपये और तीसरा 20 रुपये है। " +
+          "दोपहर 12 बजे में पहला 55, शाम 6 बजे में पहला 60 और रात 9 बजे में पहला 65 रुपये तथा ऐप का सर्टिफ़िकेट मिल जाएगा। " +
+          "किसी भी मदद के लिए 9631639997, WhatsApp या Instagram @pritam_here_10 पर संपर्क करें।";
+        speakHindiVoice(speechText, "🔊 AI प्राइज़ व विजेता नियम बोल रहा है...");
+      });
+
+      document.getElementById("btnHomeAiStop")?.addEventListener("click", stopHindiVoice);
+
+      document.getElementById("btnJoinLive")?.addEventListener("click", renderLiveJoin);
+      document.getElementById("btnInsta")?.addEventListener("click", () => {
+        copyToClipboard("@pritam_here_10", "📷 Instagram @pritam_here_10 कॉपी हो गया!");
+      });
+      document.getElementById("btnWhatsApp")?.addEventListener("click", () => {
+        copyToClipboard("9631639997", "💬 WhatsApp / कॉल नंबर 9631639997 कॉपी हो गया!");
+      });
+
+      document.getElementById("btnClass10")?.addEventListener("click", () => {
+        state.selectedClass = "10";
+        renderSubjects();
+      });
+
+      document.getElementById("btnClass12")?.addEventListener("click", () => {
+        state.selectedClass = "12";
+        renderSubjects();
+      });
+
+      setupFeedbackHandlers();
+    }
+
+    function renderFeedbackItems() {
+      if (!state.feedbackHistory.length) {
+        return `<div class="text-xs text-slate-400 bg-white/5 rounded-xl p-2.5">अभी तक कोई फ़ीडबैक नहीं जोड़ा गया है। ऊपर से अपना फ़ीडबैक दें।</div>`;
+      }
+      return state.feedbackHistory
+        .slice(0, 4)
+        .map(
+          (item) => `
+          <div class="rounded-xl bg-white/5 border border-white/10 p-2.5 text-xs space-y-1">
+            <div class="font-bold text-[#ffd75e]">${escapeHtml(item.rating)}</div>
+            <div class="text-[#a7f3d0] font-semibold">रिफंड स्थिति: ${escapeHtml(item.refund)}</div>
+            ${item.msg ? `<div class="text-[#e2e8f0]">${escapeHtml(item.msg)}</div>` : ""}
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function setupFeedbackHandlers() {
+      const form = document.getElementById("feedbackForm");
+      if (!form) return;
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const rating = document.getElementById("fbRating")?.value || "";
+        const refund = document.getElementById("fbRefund")?.value || "";
+        const msg = (document.getElementById("fbMessage")?.value || "").trim();
+
+        const entry = {
+          rating,
+          refund,
+          msg,
+          time: new Date().toLocaleTimeString("hi-IN", { hour: "2-digit", minute: "2-digit" })
+        };
+
+        state.feedbackHistory.unshift(entry);
+        state.feedbackHistory = state.feedbackHistory.slice(0, 15);
+        safeSetJson("bseb_feedback_v1", state.feedbackHistory);
+
+        const listEl = document.getElementById("feedbackList");
+        if (listEl) listEl.innerHTML = renderFeedbackItems();
+        document.getElementById("fbMessage").value = "";
+        showToast("✅ आपका फ़ीडबैक और रिफंड स्थिति सेव हो गई!");
+      });
+    }
+
+    // लाइव टेस्ट जॉइन व पेमेंट/कोड स्क्रीन
+    function renderLiveJoin() {
+      clearQuizTimer();
+      syncApprovalFromUrlHash();
+      state.screen = "live";
+      const activeSlot = LIVE_SLOTS[state.selectedSlotIndex] || LIVE_SLOTS[0];
+      const isPaid =
+        state.paidSlots[activeSlot.code] === true ||
+        state.sharedApprovedSlots[activeSlot.code]?.approved === true;
+      const safeUnlockedCode = isPaid ? activeSlot.code : "";
+      const payRefVal = state.pendingPayRef?.[activeSlot.code] || "";
+      const shareUrl = `${window.location.origin}${window.location.pathname}#live-code=${activeSlot.code}`;
+
+      appEl.innerHTML = `
+        ${renderTopBar("लाइव टेस्ट · 2घ 50मि")}
+
+        <button type="button" id="btnBackHome" class="action-btn text-center py-2.5 text-sm">
+          ← होम पर वापस जाएं
+        </button>
+
+        <div class="card">
+          <div class="flex items-center justify-between gap-2 mb-1.5">
+            <div class="font-extrabold text-base sm:text-lg text-[#ffd75e]">📅 लाइव टेस्ट समय व प्रश्न विवरण</div>
+            <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-amber-400/20 text-[#ffd75e] font-bold">रवि - बुध</span>
+          </div>
+          <div class="text-xs sm:text-sm text-[#e2e8f0] space-y-1 mt-2">
+            <div>• <b>दिन:</b> प्रत्येक रविवार और बुधवार</div>
+            <div>• <b>समय व अवधि:</b> ${activeSlot.schedule}</div>
+            <div>• <b>लाइव प्रश्न:</b> ${activeSlot.liveQuestions} प्रश्न (2 घंटा 50 मिनट कुल अवधि · प्रति प्रश्न 2.5 मिनट)</div>
+            <div>• <b>विजेता नियम:</b> जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा।</div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-3">
+            <button type="button" id="btnLiveAiSpeak" class="action-btn btn-cyan mb-0 text-center py-2 text-xs">
+              🔊 AI बोलकर लाइव नियम सुनाए
+            </button>
+            <button type="button" id="btnLiveAiStop" class="action-btn mb-0 text-center py-2 text-xs">
+              ⏹ AI बोलना बंद करें
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="font-bold text-sm text-[#ffd75e] mb-2">1. स्लॉट चुनें (प्रत्येक स्लॉट में ₹5 इनाम बढ़ोतरी)</div>
+          <div class="grid grid-cols-1 gap-2">
+            ${LIVE_SLOTS.map((slot, idx) => {
+              const selected = idx === state.selectedSlotIndex;
+              return `
+                <button
+                  type="button"
+                  data-slot-idx="${idx}"
+                  class="rounded-xl p-3 text-left border transition cursor-pointer ${
+                    selected
+                      ? "bg-amber-400/20 border-[#ffd75e] text-white"
+                      : "bg-white/5 border-white/15 text-[#cbd5e1]"
+                  }"
+                >
+                  <div class="flex items-center justify-between font-bold text-xs sm:text-sm">
+                    <span>${slot.label}</span>
+                    <span class="text-[#ffd75e]">1st ₹${slot.firstPrize} · 2nd ₹${slot.secondPrize} · 3rd ₹${slot.thirdPrize}</span>
+                  </div>
+                  <div class="text-[11px] text-[#cbd5e1] mt-1">
+                    ${slot.liveQuestions} लाइव प्रश्न · 2 घंटा 50 मिनट · ऐप का सर्टिफ़िकेट
+                  </div>
+                </button>
+              `;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="font-bold text-sm text-[#ffd75e] mb-1.5">2. पेमेंट व टेस्ट एंट्री कोड</div>
+          <p class="text-xs text-[#cbd5e1] mb-3 leading-relaxed">
+            एडमिन कोड (जैसे <b>PAY${activeSlot.code}</b>) डालकर कन्फ़र्म करते ही कोड जारी होगा और लाइव शेयर लिंक / चैनल से अपडेट दिखेगा। बिना कन्फ़र्म किए या उल्टा-सीधा UTR डालने से कोड नहीं मिलेगा।
+          </p>
+
+          <div class="rounded-xl bg-white/5 border border-white/15 p-3 mb-2.5 text-xs space-y-2">
+            <div class="font-bold text-[#93c5fd]">
+              पेमेंट सत्यापन (जब तक आपके पास पेमेंट न आए, कोड लॉक रहेगा)
+            </div>
+            <input
+              type="text"
+              id="paymentUtrInput"
+              value="${escapeHtml(payRefVal)}"
+              autocomplete="off"
+              placeholder="UTR / रेफ़रेंस (वैकल्पिक यदि एडमिन कोड सही हो, पर उल्टा-सीधा न डालें)"
+              class="w-full rounded-xl bg-[#110c2e] border border-white/20 px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400"
+            />
+            <input
+              type="password"
+              id="adminPaymentKeyInput"
+              autocomplete="off"
+              placeholder="एडमिन / ओनर कोड डालें (जैसे PAY${activeSlot.code})"
+              class="w-full rounded-xl bg-[#110c2e] border border-amber-300/30 px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400"
+            />
+          </div>
+
+          <button type="button" id="btnConfirmPay" class="action-btn btn-live text-center py-3 text-sm">
+            💳 पेमेंट आने पर एडमिन कोड से कन्फ़र्म करें व कोड दें
+          </button>
+
+          ${
+            isPaid
+              ? `<button type="button" id="btnResetPay" class="action-btn text-center py-2 text-xs mb-3">
+                  🔒 पेमेंट रीसेट करें (कोड फिर से लॉक करें)
+                </button>`
+              : ""
+          }
+
+          <div class="rounded-xl bg-black/35 border border-white/15 p-3 mb-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-[#cbd5e1]">पेमेंट स्थिति:</span>
+              <span class="font-bold ${isPaid ? "text-emerald-400" : "text-rose-300"}">
+                ${isPaid ? "✅ पेमेंट रिसीव कन्फ़र्म · कोड जारी हो गया" : "🔒 लॉक · जब तक पेमेंट आपके पास न आए, कोड नहीं मिलेगा"}
+              </span>
+            </div>
+            <div class="flex items-center justify-between mt-1.5 gap-2">
+              <span class="text-[#cbd5e1]">आपका एंट्री कोड:</span>
+              <div class="flex items-center gap-2">
+                <span id="issuedCodeDisplay" class="font-extrabold text-sm text-[#ffd75e] tracking-widest">
+                  ${isPaid ? safeUnlockedCode : "•••• (लॉक है)"}
+                </span>
+                ${
+                  isPaid
+                    ? `<button type="button" id="btnCopyIssuedCode" class="px-2.5 py-1 rounded-lg bg-cyan-500/25 border border-cyan-300/40 text-cyan-200 text-[11px] font-bold cursor-pointer">📋 कोड कॉपी</button>`
+                    : `<span class="px-2 py-0.5 rounded-lg bg-rose-500/20 border border-rose-400/35 text-rose-200 text-[10px] font-bold">🔒 लॉक</span>`
+                }
+              </div>
+            </div>
+            ${
+              isPaid
+                ? `<div class="text-[11px] text-emerald-300 mt-2">
+                    ✅ पेमेंट कन्फ़र्म होने के बाद आपको कोड <b>${safeUnlockedCode}</b> मिल गया है। नीचे कोड डालकर टेस्ट शुरू करें।
+                  </div>
+                  <div class="mt-2 pt-2 border-t border-white/10 flex flex-wrap items-center justify-between gap-2">
+                    <span class="text-[11px] text-[#cbd5e1]">लाइव शेयर लिंक:</span>
+                    <button type="button" id="btnCopyShareLink" class="px-2.5 py-1 rounded-lg bg-amber-400/20 border border-amber-300/40 text-[#ffd75e] text-[11px] font-bold cursor-pointer">
+                      🔗 शेयर लिंक कॉपी करें
+                    </button>
+                  </div>`
+                : `<div class="text-[11px] text-rose-200 mt-2">
+                    🔒 बिना आपके पास पेमेंट आए या उल्टा-सीधा UTR डालने से कोड नहीं मिलेगा।
+                  </div>`
+            }
+          </div>
+
+          <label class="block text-xs font-semibold text-[#e2e8f0] mb-1">4 अंक का टेस्ट एंट्री कोड दर्ज करें</label>
+          <input
+            type="text"
+            id="liveCodeInput"
+            maxlength="4"
+            value=""
+            autocomplete="off"
+            placeholder="${isPaid ? "4 अंक का कोड दर्ज करें" : "🔒 पहले पेमेंट पूरा करें"}"
+            class="w-full rounded-xl bg-[#110c2e] border border-white/20 px-3 py-2.5 text-sm text-white tracking-widest mb-2.5"
+          />
+
+          <button type="button" id="btnStartLiveQuiz" class="action-btn btn-class10 mb-0 text-center py-3 text-sm">
+            🚀 कोड डालकर लाइव टेस्ट शुरू करें (${activeSlot.liveQuestions} प्रश्न · 2घ 50मि)
+          </button>
+        </div>
+      `;
+
+      document.getElementById("topInstallBtn")?.addEventListener("click", triggerAppInstall);
+      document.getElementById("btnBackHome")?.addEventListener("click", renderHome);
+
+      document.getElementById("btnLiveAiSpeak")?.addEventListener("click", () => {
+        const speech =
+          `लाइव टेस्ट रविवार और बुधवार को होता है। इस स्लॉट का समय ${activeSlot.label} है, अवधि 2 घंटे 50 मिनट और प्रश्न ${activeSlot.liveQuestions} हैं। ` +
+          `पहला इनाम ${activeSlot.firstPrize} रुपये, दूसरा ${activeSlot.secondPrize} रुपये और तीसरा ${activeSlot.thirdPrize} रुपये तथा ऐप का सर्टिफ़िकेट है। ` +
+          `जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा।`;
+        speakHindiVoice(speech, "🔊 AI लाइव टेस्ट नियम बोल रहा है...");
+      });
+
+      document.getElementById("btnLiveAiStop")?.addEventListener("click", stopHindiVoice);
+
+      appEl.querySelectorAll("[data-slot-idx]").forEach((el) => {
+        el.addEventListener("click", () => {
+          state.selectedSlotIndex = Number(el.getAttribute("data-slot-idx")) || 0;
+          renderLiveJoin();
+        });
+      });
+
+      document.getElementById("btnConfirmPay")?.addEventListener("click", () => {
+        const utrInput = (document.getElementById("paymentUtrInput")?.value || "").trim();
+        const adminKey = (document.getElementById("adminPaymentKeyInput")?.value || "").trim();
+        const expectedOwnerKey = `PAY${activeSlot.code}`;
+        const hasUtr = utrInput.length > 0;
+        const isValidUtrFormat = /^[A-Za-z0-9]{10,22}$/.test(utrInput) && !/^(.)\1+$/.test(utrInput);
+
+        state.pendingPayRef = state.pendingPayRef || {};
+        state.pendingPayRef[activeSlot.code] = utrInput;
+
+        delete state.paidSlots[activeSlot.code];
+        delete state.sharedApprovedSlots[activeSlot.code];
+
+        if (hasUtr && !isValidUtrFormat) {
+          showToast("🔒 उल्टा-सीधा या नकली UTR नंबर! बिना सही पेमेंट/UTR के कोड नहीं मिलेगा।");
+          renderLiveJoin();
+          return;
+        }
+
+        if (adminKey !== expectedOwnerKey) {
+          showToast(`🔒 पेमेंट अभी आपके पास कन्फ़र्म नहीं हुआ है! (सही एडमिन कोड: ${expectedOwnerKey})`);
+          renderLiveJoin();
+          return;
+        }
+
+        const effectiveUtr = hasUtr ? utrInput : "ADMIN_VERIFIED";
+        state.paidSlots[activeSlot.code] = true;
+        state.sharedApprovedSlots[activeSlot.code] = {
+          approved: true,
+          utr: effectiveUtr,
+          updatedAt: Date.now()
+        };
+        try {
+          window.location.hash = `live-code=${activeSlot.code}`;
+        } catch (err) {
+          // अनदेखा करें
+        }
+        if (liveSyncChannel) {
+          liveSyncChannel.postMessage({
+            type: "SLOT_APPROVED",
+            code: activeSlot.code,
+            utr: effectiveUtr
+          });
+        }
+        showToast(`✅ एडमिन कन्फ़र्म! कोड ${activeSlot.code} जारी व सिंक हो गया।`);
+        renderLiveJoin();
+      });
+
+      document.getElementById("btnResetPay")?.addEventListener("click", () => {
+        delete state.paidSlots[activeSlot.code];
+        delete state.sharedApprovedSlots[activeSlot.code];
+        if (state.pendingPayRef) delete state.pendingPayRef[activeSlot.code];
+        if (liveSyncChannel) {
+          liveSyncChannel.postMessage({
+            type: "SLOT_RESET",
+            code: activeSlot.code
+          });
+        }
+        const inputEl = document.getElementById("liveCodeInput");
+        if (inputEl) inputEl.value = "";
+        showToast(`🔒 इस स्लॉट का पेमेंट रीसेट और कोड लॉक कर दिया गया है`);
+        renderLiveJoin();
+      });
+
+      document.getElementById("btnCopyShareLink")?.addEventListener("click", () => {
+        if (
+          state.paidSlots[activeSlot.code] !== true &&
+          state.sharedApprovedSlots[activeSlot.code]?.approved !== true
+        ) {
+          showToast("🔒 पहले एडमिन कोड से कन्फ़र्म करें!");
+          return;
+        }
+        copyToClipboard(shareUrl, `🔗 कोड ${activeSlot.code} का लाइव शेयर लिंक कॉपी हो गया!`);
+      });
+
+      document.getElementById("btnCopyIssuedCode")?.addEventListener("click", () => {
+        if (
+          state.paidSlots[activeSlot.code] !== true &&
+          state.sharedApprovedSlots[activeSlot.code]?.approved !== true
+        ) {
+          showToast(`🔒 पहले ₹${activeSlot.fee} पेमेंट कन्फ़र्म करें, तभी कोड मिलेगा!`);
+          return;
+        }
+        copyToClipboard(activeSlot.code, `📋 आपका टेस्ट कोड ${activeSlot.code} कॉपी हो गया!`);
+      });
+
+      document.getElementById("btnStartLiveQuiz")?.addEventListener("click", () => {
+        const entered = (document.getElementById("liveCodeInput")?.value || "").trim();
+        const unlocked =
+          state.paidSlots[activeSlot.code] === true ||
+          state.sharedApprovedSlots[activeSlot.code]?.approved === true;
+        if (!unlocked) {
+          showToast(`🔒 पेमेंट कन्फ़र्म नहीं है! पहले पेमेंट आने पर एडमिन कोड से कन्फ़र्म करें।`);
+          return;
+        }
+        if (entered !== activeSlot.code) {
+          showToast("❌ गलत कोड! कृपया पेमेंट के बाद मिला सही 4 अंक का एंट्री कोड डालें।");
+          return;
+        }
+        state.selectedClass = "live";
+        state.selectedSubject = `लाइव टेस्ट (${activeSlot.label})`;
+        startQuiz(activeSlot.liveQuestions, activeSlot.perQuestionSec);
+      });
+    }
+
+    // कक्षा 10 / 12 विषय चुनाव स्क्रीन
+    function renderSubjects() {
+      clearQuizTimer();
+      state.screen = "subjects";
+      const cls = state.selectedClass;
+      const subjectsObj = QUESTION_BANK[cls] || {};
+      const subjectNames = Object.keys(subjectsObj);
+
+      appEl.innerHTML = `
+        ${renderTopBar(`कक्षा ${cls}`)}
+
+        <button type="button" id="btnSubBack" class="action-btn text-center py-2.5 text-sm">
+          ← होम पर वापस जाएं
+        </button>
+
+        <div class="card">
+          <div class="font-extrabold text-lg text-[#ffd75e] mb-1">कक्षा ${cls} — विषय चुनें</div>
+          <p class="text-xs text-[#cbd5e1] mb-3">
+            ऑब्जेक्टिव प्रश्न-उत्तर अभ्यास के लिए अपना विषय चुनें।
+          </p>
+
+          <div class="space-y-2.5">
+            ${subjectNames
+              .map((sub) => {
+                const bestKey = `Class ${cls} - ${sub}`;
+                const bestVal = state.bestScores[bestKey];
+                return `
+                  <button
+                    type="button"
+                    data-subject="${escapeHtml(sub)}"
+                    class="w-full rounded-2xl p-3.5 text-left bg-white/5 hover:bg-white/10 border border-white/15 transition cursor-pointer flex items-center justify-between gap-2"
+                  >
+                    <div>
+                      <div class="font-bold text-sm sm:text-base text-white">${escapeHtml(sub)}</div>
+                      <div class="text-xs text-[#cbd5e1] mt-0.5">
+                        ${subjectsObj[sub].length} कोर प्रश्न · पूर्ण व्याख्या सहित
+                      </div>
+                    </div>
+                    <span class="text-xs font-bold px-2.5 py-1 rounded-full bg-cyan-500/20 text-cyan-300">
+                      ${bestVal !== undefined ? `बेस्ट ${bestVal}%` : "शुरू करें →"}
+                    </span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+        </div>
+      `;
+
+      document.getElementById("topInstallBtn")?.addEventListener("click", triggerAppInstall);
+      document.getElementById("btnSubBack")?.addEventListener("click", renderHome);
+      appEl.querySelectorAll("[data-subject]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.selectedSubject = btn.getAttribute("data-subject");
+          const list = QUESTION_BANK[cls][state.selectedSubject] || [];
+          startQuiz(list.length, 150);
+        });
+      });
+    }
+
+    function startQuiz(count, perQuestionSec = 150) {
+      clearQuizTimer();
+      state.screen = "quiz";
+      state.questionCount = count;
+      state.questions = buildQuestionSet(state.selectedClass, state.selectedSubject, count);
+      state.currentIndex = 0;
+      state.score = 0;
+      state.wrongCount = 0;
+      state.answered = false;
+      state.selectedOption = null;
+      state.secondsLeft = perQuestionSec;
+
+      if (state.timeAttack || state.selectedClass === "live") {
+        state.timerId = setInterval(() => {
+          if (state.answered) return;
+          state.secondsLeft -= 1;
+          const timerEl = document.getElementById("qTimerBadge");
+          if (timerEl) {
+            timerEl.textContent = `⏱ ${formatTime(state.secondsLeft)}`;
+          }
+          if (state.secondsLeft <= 0) {
+            state.answered = true;
+            state.wrongCount += 1;
+            renderQuestion();
+          }
+        }, 1000);
+      }
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const qObj = state.questions[state.currentIndex];
+      if (!qObj) {
+        renderResult();
+        return;
+      }
+
+      const total = state.questions.length;
+      const progressPct = Math.round(((state.currentIndex + 1) / total) * 100);
+
+      appEl.innerHTML = `
+        ${renderTopBar(`${state.currentIndex + 1}/${total}`)}
+
+        <div class="flex items-center justify-between gap-2 mb-2.5 text-xs">
+          <button type="button" id="btnQuitQuiz" class="px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 font-bold text-white cursor-pointer">
+            ✕ बाहर निकलें
+          </button>
+          <span class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-400/30 font-bold text-emerald-300">
+            ✓ सही: ${state.score} | ✕ गलत: ${state.wrongCount}
+          </span>
+          ${
+            state.timeAttack || state.selectedClass === "live"
+              ? `<span id="qTimerBadge" class="px-3 py-1.5 rounded-xl bg-amber-400/20 border border-amber-300/40 font-extrabold text-[#ffd75e]">⏱ ${formatTime(state.secondsLeft)}</span>`
+              : `<span class="px-3 py-1.5 rounded-xl bg-white/10 text-[#cbd5e1] font-semibold">अभ्यास</span>`
+          }
+        </div>
+
+        <div class="w-full h-2 rounded-full bg-white/10 overflow-hidden mb-3">
+          <div class="h-full bg-gradient-to-r from-amber-400 to-cyan-400 transition-all duration-300" style="width:${progressPct}%"></div>
+        </div>
+
+        <div class="card">
+          <div class="text-xs font-bold text-[#93c5fd] mb-1.5">${escapeHtml(state.selectedSubject)}</div>
+          <h2 class="text-base sm:text-lg font-extrabold text-white leading-snug mb-4">
+            ${escapeHtml(qObj.q)}
+          </h2>
+
+          <div class="space-y-2.5">
+            ${qObj.opts
+              .map((opt, idx) => {
+                let extraClass = "";
+                if (state.answered) {
+                  if (idx === qObj.ans) extraClass = "option-correct";
+                  else if (idx === state.selectedOption) extraClass = "option-wrong";
+                }
+                return `
+                  <button
+                    type="button"
+                    data-opt-idx="${idx}"
+                    ${state.answered ? "disabled" : ""}
+                    class="option-btn ${extraClass}"
+                  >
+                    <span class="font-extrabold text-[#ffd75e] mr-2">${String.fromCharCode(65 + idx)}.</span>
+                    <span>${escapeHtml(opt)}</span>
+                  </button>
+                `;
+              })
+              .join("")}
+          </div>
+
+          ${
+            state.answered
+              ? `
+                <div class="mt-4 p-3 rounded-xl bg-white/10 border border-white/15 text-xs sm:text-sm text-[#e2e8f0]">
+                  <div class="font-bold text-[#ffd75e] mb-1">💡 व्याख्या:</div>
+                  <div>${escapeHtml(qObj.exp || "सही उत्तर चुन लिया गया है।")}</div>
+                </div>
+                <button type="button" id="btnNextQ" class="action-btn btn-live mt-3 mb-0 text-center">
+                  ${state.currentIndex + 1 < total ? "अगला प्रश्न →" : "परिणाम देखें 🏆"}
+                </button>
+              `
+              : ""
+          }
+        </div>
+      `;
+
+      document.getElementById("topInstallBtn")?.addEventListener("click", triggerAppInstall);
+      document.getElementById("btnQuitQuiz")?.addEventListener("click", renderHome);
+
+      appEl.querySelectorAll("[data-opt-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (state.answered) return;
+          const chosen = Number(btn.getAttribute("data-opt-idx"));
+          state.selectedOption = chosen;
+          state.answered = true;
+          if (chosen === qObj.ans) {
+            state.score += 1;
+            showToast("✅ सही उत्तर!");
+          } else {
+            state.wrongCount += 1;
+            showToast("❌ गलत उत्तर!");
+          }
+          renderQuestion();
+        });
+      });
+
+      document.getElementById("btnNextQ")?.addEventListener("click", () => {
+        if (state.currentIndex + 1 < total) {
+          state.currentIndex += 1;
+          state.answered = false;
+          state.selectedOption = null;
+          const slot = LIVE_SLOTS[state.selectedSlotIndex] || LIVE_SLOTS[0];
+          state.secondsLeft = state.selectedClass === "live" ? slot.perQuestionSec : 150;
+          renderQuestion();
+        } else {
+          renderResult();
+        }
+      });
+    }
+
+    function renderResult() {
+      clearQuizTimer();
+      state.screen = "result";
+
+      const total = Math.max(1, state.questions.length);
+      const pct = Math.round((state.score / total) * 100);
+      const scoreKey =
+        state.selectedClass === "live"
+          ? state.selectedSubject
+          : `Class ${state.selectedClass} - ${state.selectedSubject}`;
+      saveBestScore(scoreKey, pct);
+
+      const matchedSlot = LIVE_SLOTS[state.selectedSlotIndex] || LIVE_SLOTS[0];
+      const announcementSpeech =
+        `जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा। ` +
+        `${matchedSlot.label} के स्लॉट में पहला आने पर ${matchedSlot.firstPrize} रुपये, ` +
+        `दूसरा आने पर ${matchedSlot.secondPrize} रुपये, और तीसरा आने पर ${matchedSlot.thirdPrize} रुपये तथा ऐप का सर्टिफ़िकेट मिलेगा।`;
+
+      appEl.innerHTML = `
+        ${renderTopBar("परिणाम")}
+
+        <div class="card text-center">
+          <div class="text-xs font-bold text-[#ffd75e] mb-1">${escapeHtml(scoreKey)}</div>
+          <h2 class="text-2xl font-black text-white mb-1">आपका स्कोर: ${state.score} / ${total}</h2>
+          <div class="text-lg font-extrabold text-cyan-300 mb-2">${pct}% अंक</div>
+          <div class="text-xs text-[#cbd5e1]">
+            सही उत्तर: <b class="text-emerald-400">${state.score}</b> · गलत/समय समाप्त: <b class="text-rose-400">${state.wrongCount}</b>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="font-extrabold text-base text-[#ffd75e] mb-1">🏆 1st, 2nd, 3rd विजेता पेआउट व सर्टिफ़िकेट</div>
+          <p class="text-xs sm:text-sm text-[#a7f3d0] font-semibold mb-2.5">
+            💸 जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा।
+          </p>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 mb-3">
+            <button type="button" id="btnSpeakWinner" class="action-btn btn-cyan mb-0 text-center py-2 text-xs sm:text-sm">
+              🔊 AI वॉइस से सुनें (नियम व इनाम)
+            </button>
+            <button type="button" id="btnStopVoice" class="action-btn mb-0 text-center py-2 text-xs sm:text-sm">
+              ⏹ AI बोलना बंद करें
+            </button>
+          </div>
+
+          <div class="space-y-2 text-xs sm:text-sm mb-3">
+            <div class="rounded-xl bg-amber-400/15 border border-amber-300/35 p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-[#ffd75e]">🥇 पहला विजेता (1st Rank)</div>
+                <div id="previewWinner1" class="text-[11px] text-[#e2e8f0]">नाम: विजेता 1 · UPI: —</div>
+              </div>
+              <span class="font-extrabold text-[#ffd75e] whitespace-nowrap">₹${matchedSlot.firstPrize} + सर्टिफ़िकेट</span>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-cyan-300">🥈 दूसरा विजेता (2nd Rank)</div>
+                <div id="previewWinner2" class="text-[11px] text-[#e2e8f0]">नाम: विजेता 2 · UPI: —</div>
+              </div>
+              <span class="font-extrabold text-cyan-300 whitespace-nowrap">₹${matchedSlot.secondPrize} + सर्टिफ़िकेट</span>
+            </div>
+            <div class="rounded-xl bg-white/5 border border-white/15 p-2.5 flex items-center justify-between gap-2">
+              <div>
+                <div class="font-bold text-emerald-300">🥉 तीसरा विजेता (3rd Rank)</div>
+                <div id="previewWinner3" class="text-[11px] text-[#e2e8f0]">नाम: विजेता 3 · UPI: —</div>
+              </div>
+              <span class="font-extrabold text-emerald-300 whitespace-nowrap">₹${matchedSlot.thirdPrize} + सर्टिफ़िकेट</span>
+            </div>
+          </div>
+
+          <div class="space-y-2 mb-3">
+            <input
+              type="text"
+              id="winnerNameInput"
+              placeholder="विजेता का नाम दर्ज करें"
+              class="w-full rounded-xl bg-[#110c2e] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400"
+            />
+            <input
+              type="text"
+              id="winnerUpiInput"
+              placeholder="विजेता का UPI ID (जैसे: name@upi)"
+              class="w-full rounded-xl bg-[#110c2e] border border-white/15 px-3 py-2 text-xs sm:text-sm text-white placeholder:text-slate-400"
+            />
+          </div>
+
+          <button type="button" id="btnCopyWinner" class="action-btn btn-live mb-0 text-center py-2.5 text-xs sm:text-sm">
+            📋 विजेता पेआउट व सर्टिफ़िकेट विवरण कॉपी करें
+          </button>
+        </div>
+
+        <button type="button" id="btnRetryQuiz" class="action-btn btn-class10 text-center">
+          ↻ दोबारा टेस्ट / अभ्यास करें
+        </button>
+
+        <button type="button" id="btnResultHome" class="action-btn text-center">
+          🏠 होम स्क्रीन पर जाएं
+        </button>
+      `;
+
+      document.getElementById("topInstallBtn")?.addEventListener("click", triggerAppInstall);
+      document.getElementById("btnSpeakWinner")?.addEventListener("click", () => {
+        speakHindiVoice(announcementSpeech, "🔊 AI वॉइस से विजेता व इनाम नियम सुनाया जा रहा है...");
+      });
+
+      document.getElementById("btnStopVoice")?.addEventListener("click", stopHindiVoice);
+
+      const syncWinnerCards = () => {
+        const wName = (document.getElementById("winnerNameInput")?.value || "").trim() || "विजेता";
+        const wUpi = (document.getElementById("winnerUpiInput")?.value || "").trim() || "UPI दर्ज करें";
+        const c1 = document.getElementById("previewWinner1");
+        const c2 = document.getElementById("previewWinner2");
+        const c3 = document.getElementById("previewWinner3");
+        if (c1) c1.textContent = `नाम: ${wName} · UPI: ${wUpi} · स्कोर: ${state.score}/${total}`;
+        if (c2) c2.textContent = `2nd इनाम: ₹${matchedSlot.secondPrize} + ऐप सर्टिफ़िकेट · UPI: ${wUpi}`;
+        if (c3) c3.textContent = `3rd इनाम: ₹${matchedSlot.thirdPrize} + ऐप सर्टिफ़िकेट · UPI: ${wUpi}`;
+      };
+
+      document.getElementById("winnerNameInput")?.addEventListener("input", syncWinnerCards);
+      document.getElementById("winnerUpiInput")?.addEventListener("input", syncWinnerCards);
+
+      document.getElementById("btnCopyWinner")?.addEventListener("click", () => {
+        const wName = (document.getElementById("winnerNameInput")?.value || "").trim() || "विजेता";
+        const wUpi = (document.getElementById("winnerUpiInput")?.value || "").trim() || "UPI दर्ज करें";
+        const textToCopy =
+          `विजेता: ${wName} | UPI: ${wUpi} | स्लॉट: ${matchedSlot.label} | ` +
+          `इनाम: 1st ₹${matchedSlot.firstPrize}, 2nd ₹${matchedSlot.secondPrize}, 3rd ₹${matchedSlot.thirdPrize} + ऐप का सर्टिफ़िकेट | ` +
+          `स्कोर: ${state.score}/${total} (${pct}%) | जो भी विजेता होगा, उसका पैसा विजेता के पास चला जाएगा।`;
+        copyToClipboard(textToCopy, "📋 विजेता पेआउट विवरण कॉपी हो गया!");
+      });
+
+      document.getElementById("btnRetryQuiz")?.addEventListener("click", () => {
+        if (state.selectedClass === "live") {
+          startQuiz(matchedSlot.liveQuestions, matchedSlot.perQuestionSec);
+        } else {
+          const list = QUESTION_BANK[state.selectedClass]?.[state.selectedSubject] || [];
+          startQuiz(list.length, 150);
+        }
+      });
+
+      document.getElementById("btnResultHome")?.addEventListener("click", renderHome);
+    }
+
+    // ऐप शुरू करना
+    window.addEventListener("DOMContentLoaded", () => {
+      setupPwaInstallSupport();
+      try {
+        if ("speechSynthesis" in window && typeof window.speechSynthesis.getVoices === "function") {
+          window.speechSynthesis.getVoices();
+        }
+      } catch (e) {
+        // अनदेखा करें
+      }
+      renderHome();
+    });
+  </script>
+</body>
+</html>
+```
